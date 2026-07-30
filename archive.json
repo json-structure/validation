@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-06-09T03:40:51.917194+00:00",
+  "timestamp": "2026-07-30T02:30:36.283151+00:00",
   "repo": "json-structure/validation",
   "labels": [
     {
@@ -82,6 +82,22 @@
       "createdAt": "2026-06-08T06:27:39Z",
       "updatedAt": "2026-06-08T08:51:02Z",
       "closedAt": "2026-06-08T08:51:02Z",
+      "comments": []
+    },
+    {
+      "number": 6,
+      "id": "I_kwDOONqd1M8AAAABKgYQCA",
+      "title": "Proposal for a human user centric string length",
+      "url": "https://github.com/json-structure/validation/issues/6",
+      "state": "OPEN",
+      "author": "skohlmann",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "As a human user of an editor, I don\u2019t count code points as defined by `maxLength` and `minLength`. Instead, I count the number of characters I see. These grapheme clusters ([Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/index.html)) are the smallest visually meaningful unit of a character string.\n\nGraphemes can consist of a single Unicode code point or multiple code points. The longest code point sequences are defined in the Emoji specification, with up to 10 code points. But even in more mundane use cases, such as DIN 91379, there are 147 graphemes in the Latin block that consist of 2 or 3 code points.\n\n# Proposed Validation Extension\n\nThe validation keywords `maxGraphemes` and `minGraphemes` are introduced.\n\n`maxGraphemes` (integer): maximum number of Unicode grapheme clusters in a string\n`minGraphemes` (integer): minimum number of Unicode grapheme clusters in a string\n\n# Implementation Notes\n\nUnlike `maxLength` and `minLength`, the time complexity is not O(1) but O(n), since most implementations must traverse the entire string to count the graphemes.\n\n## Support \n\n**Swift** - _Native_ - String is composed of Character values, which are Extended Grapheme Clusters by default\n**Java** - _Native (since JDK 20)_ - java.text.BreakIterator.getCharacterInstance(Locale) - since Java 20                                        \n**.NET (C#)** - _Native_ - System.Globalization.StringInfo (GetTextElementEnumerator)                              \n**Ruby** - _Native (since 2.6)_ - String#each_grapheme_cluster, #grapheme_clusters                                         \n**TypeScript/JavaScript** - _Native (modern engines)_ - Intl.Segmenter with granularity: \"grapheme\" \n**PHP** - _Native via extension_ - intl extension: grapheme_strlen(), grapheme_substr() (ICU-based)\n**Perl** - _Native (core regex)_ - \\X in regex; alternatively Unicode::GCString                                           \n**Rust** - _Via crate_ - no std support, but unicode-segmentation (UnicodeSegmentation::graphemes()) \n**Go** - _Via library_ - no stdlib support, but github.com/rivo/uniseg or golang.org/x/text/unicode/segment\n**R** - _Via package_ - no base R support, but stringi::stri_split_boundaries(type=\"character\")                \n**C** - _Via library_ - no language feature; relies on ICU (ubrk_* functions) or utf8proc\n\n# Reference\n\n``max``- and `minGraphemes` are also included in [Lexcion](https://atproto.com/specs/lexicon#field-type-definitions) from the atproto world.",
+      "createdAt": "2026-07-28T15:02:18Z",
+      "updatedAt": "2026-07-28T15:02:18Z",
+      "closedAt": null,
       "comments": []
     }
   ],
