@@ -447,7 +447,7 @@ Example:
 ## Enabling the Extensions {#enabling-the-extensions}
 
 Validation extensions can be enabled in a schema or
-meta-schema by adding `JSONSchemaValidation` to the `$uses`
+meta-schema by adding `JSONStructureValidation` to the `$uses`
 array when referencing the extended meta-schema:
 
 ~~~ json
@@ -455,7 +455,7 @@ array when referencing the extended meta-schema:
   "$schema": "https://json-structure.org/meta/extended/v0/#",
   "$id": "myschema",
   "$uses": [
-    "JSONSchemaValidation"
+    "JSONStructureValidation"
   ],
   "type": "object",
   "properties": {
