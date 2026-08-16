@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-07-30T02:30:36.283151+00:00",
+  "timestamp": "2026-08-16T01:22:43.025035+00:00",
   "repo": "json-structure/validation",
   "labels": [
     {
@@ -183,6 +183,32 @@
       "mergeCommit": {
         "oid": "91bc977c4d963861644b7d7f840ad6565c9d610b"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 7,
+      "id": "PR_kwDOONqd1M7-dIBQ",
+      "title": "Fix $uses key name to JSONStructureValidation",
+      "url": "https://github.com/json-structure/validation/pull/7",
+      "state": "OPEN",
+      "author": "clemensv",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Fixes the `$uses` extension key name in the enabling-the-extensions section and example from `JSONSchemaValidation` to the correct `JSONStructureValidation`.\r\n",
+      "createdAt": "2026-08-13T07:32:51Z",
+      "updatedAt": "2026-08-13T07:32:51Z",
+      "baseRepository": "json-structure/validation",
+      "baseRefName": "main",
+      "baseRefOid": "257073e3c168f5d5486593a20848d6fbf1830889",
+      "headRepository": "json-structure/validation",
+      "headRefName": "editorial/fix-uses-key-name",
+      "headRefOid": "bc0c1cb998fa411e3295816f4f4594c7f2088c07",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
