@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-validation-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -46,9 +46,9 @@ normative:
   UNICODE_ANNEX_29:
     author:
     - org: The Unicode Consortium
-    date: '2025-08-17'
-    target: https://www.unicode.org/reports/tr29/
-    title: "Unicode Standard Annex #29"
+    date: '2026-09-01'
+    target: https://www.unicode.org/reports/tr29/tr29-49.html
+    title: "Unicode Standard Annex #29, Unicode 18.0.0"
 
 
 informative:
@@ -184,14 +184,17 @@ This section defines the validation keywords applicable to schemas with the type
 `string`. The `maxLength` keyword is not included as it is part of JSON
 Structure Core and is not redefined here.
 
+Grapheme counts use the default extended grapheme-cluster boundaries of
+Unicode 18.0.0 {{UNICODE_ANNEX_29}}, without normalization or locale tailoring.
+They differ from the Unicode scalar-value counts of `minLength` and
+`maxLength`. When both kinds of bounds are present, all MUST hold.
+A processor claiming support MUST implement the specified segmentation;
+an unsupported segmentation MUST NOT be replaced by scalar-value counting.
+
 ### `maxGraphemes` {#maxGraphemes}
 
-A string is valid if its number of Unicode grapheme clusters - as defined in
-Chapter 3 of Unicode Standard Annex #29 {{UNICODE_ANNEX_29}} - not exceed this
-value. The value of `maxGraphemes` MUST be a non-negative integer.
-
-The purpose of `maxGraphemes` is to specify the maximum length of perceptible
-characters in form elements that is understandable to humans.
+A string is valid if its grapheme-cluster count does not exceed this value.
+The value of `maxGraphemes` MUST be a non-negative integer.
 
 Example:
 
@@ -201,10 +204,8 @@ Example:
 
 ### `minGraphemes` {#minGraphemes}
 
-A string is valid if its number of Unicode grapheme clusters - as defined in
-Chapter 3 of Unicode Standard Annex #29 - is at least the integer value
-specified in `minGraphemes`. The value of `minGraphemes` MUST be a
-non-negative integer.
+A string is valid if its grapheme-cluster count is at least this value.
+The value of `minGraphemes` MUST be a non-negative integer.
 
 Example:
 
