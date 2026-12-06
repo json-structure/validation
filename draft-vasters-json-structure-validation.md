@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-validation-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -43,6 +43,13 @@ normative:
       ECMA Standards: ECMA-262
     target: https://www.ecma-international.org/publications-and-standards/standards/ecma-262/
     title: "ECMAScript\xAE Language Specification"
+  UNICODE_ANNEX_29:
+    author:
+    - org: The Unicode Consortium
+    date: '2026-09-01'
+    target: https://www.unicode.org/reports/tr29/tr29-49.html
+    title: "Unicode Standard Annex #29, Unicode 18.0.0"
+
 
 informative:
 
@@ -74,6 +81,11 @@ types, and the related standards that must be observed.
 {::boilerplate bcp14}
 
 # Validation Keywords {#validation-keywords}
+
+After resolving references, a facet MAY apply to a union of one eligible
+non-null type and `null` {{JSTRUCT-CORE}}. It constrains only non-null values.
+A heterogeneous union requires separately constrained reusable branches;
+feature activation does not make an inapplicable facet valid.
 
 ## Numeric Validation Keywords {#numeric-validation-keywords}
 
@@ -177,9 +189,39 @@ This section defines the validation keywords applicable to schemas with the type
 `string`. The `maxLength` keyword is not included as it is part of JSON
 Structure Core and is not redefined here.
 
+Grapheme counts use the default extended grapheme-cluster boundaries of
+Unicode 18.0.0 {{UNICODE_ANNEX_29}}, without normalization or locale tailoring.
+They differ from the Unicode scalar-value counts of `minLength` and
+`maxLength`. When both kinds of bounds are present, all MUST hold.
+A processor claiming support MUST implement the specified segmentation;
+an unsupported segmentation MUST NOT be replaced by scalar-value counting.
+
+### `maxGraphemes` {#maxGraphemes}
+
+A string is valid if its grapheme-cluster count does not exceed this value.
+The value of `maxGraphemes` MUST be a non-negative integer.
+
+Example:
+
+~~~json
+{ "type": "string", "maxGraphemes": 3 }
+~~~
+
+### `minGraphemes` {#minGraphemes}
+
+A string is valid if its grapheme-cluster count is at least this value.
+The value of `minGraphemes` MUST be a non-negative integer.
+
+Example:
+
+~~~json
+{ "type": "string", "minGraphemes": 2 }
+~~~
+
+
 ### `minLength` {#minLength}
 
-A string is valid if its length is at least the integer value specified in
+A string is valid if its decoded Unicode scalar-value count is at least the integer value specified in
 `minLength`. The value of `minLength` MUST be a non-negative integer.
 
 Example:
@@ -447,15 +489,16 @@ Example:
 ## Enabling the Extensions {#enabling-the-extensions}
 
 Validation extensions can be enabled in a schema or
-meta-schema by adding `JSONSchemaValidation` to the `$uses`
+meta-schema by adding `JSONStructureValidation` to the root `$uses`
 array when referencing the extended meta-schema:
 
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.org/schemas/validation",
+  "name": "ValidationExample",
   "$uses": [
-    "JSONSchemaValidation"
+    "JSONStructureValidation"
   ],
   "type": "object",
   "properties": {
@@ -472,7 +515,8 @@ The extensions are enabled by default in the validation meta-schema:
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/validation/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.org/schemas/validation-default",
+  "name": "ValidationDefaultExample",
   "type": "object",
   "properties": {
     "name": {
