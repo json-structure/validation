@@ -82,6 +82,11 @@ types, and the related standards that must be observed.
 
 # Validation Keywords {#validation-keywords}
 
+After resolving references, a facet MAY apply to a union of one eligible
+non-null type and `null` {{JSTRUCT-CORE}}. It constrains only non-null values.
+A heterogeneous union requires separately constrained reusable branches;
+feature activation does not make an inapplicable facet valid.
+
 ## Numeric Validation Keywords {#numeric-validation-keywords}
 
 This section defines the validation keywords applicable to schemas with numeric
@@ -216,7 +221,7 @@ Example:
 
 ### `minLength` {#minLength}
 
-A string is valid if its length is at least the integer value specified in
+A string is valid if its decoded Unicode scalar-value count is at least the integer value specified in
 `minLength`. The value of `minLength` MUST be a non-negative integer.
 
 Example:
@@ -484,15 +489,16 @@ Example:
 ## Enabling the Extensions {#enabling-the-extensions}
 
 Validation extensions can be enabled in a schema or
-meta-schema by adding `JSONSchemaValidation` to the `$uses`
+meta-schema by adding `JSONStructureValidation` to the root `$uses`
 array when referencing the extended meta-schema:
 
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.org/schemas/validation",
+  "name": "ValidationExample",
   "$uses": [
-    "JSONSchemaValidation"
+    "JSONStructureValidation"
   ],
   "type": "object",
   "properties": {
@@ -509,7 +515,8 @@ The extensions are enabled by default in the validation meta-schema:
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/validation/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.org/schemas/validation-default",
+  "name": "ValidationDefaultExample",
   "type": "object",
   "properties": {
     "name": {
