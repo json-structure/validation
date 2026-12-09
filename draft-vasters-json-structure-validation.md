@@ -6,17 +6,13 @@ category: std
 docname: draft-vasters-json-structure-validation-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
 v: 3
 area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
 venue:
-  group: TBD
-  type: Working Group
-  mail: TBD
-  arch: TBD
   github: "json-structure/validation"
   latest: "https://json-structure.github.io/validation/draft-vasters-json-structure-validation.html"
 
@@ -411,8 +407,9 @@ Example:
 
 ### `has` {#has}
 
-The `has` keyword validates that an object or map has at least one value
-that matches the schema. The schema MUST be of type `object`.
+The value of `has` MUST be a schema object. At least one property value of
+the object, or one entry value of the map, MUST satisfy that schema. The
+operand does not require a particular value type.
 
 Example:
 
@@ -473,7 +470,8 @@ The extensions are enabled by default in the validation meta-schema:
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/validation/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.com/validated-object",
+  "name": "ValidatedObject",
   "type": "object",
   "properties": {
     "name": {
@@ -504,6 +502,14 @@ This document has no IANA actions.
 
 --- back
 
+# Changes from draft-vasters-json-structure-validation-03
+{:numbered="false"}
+
+- Corrected the `$uses` feature name to `JSONStructureValidation` and
+  completed both enabling example headers.
+- Clarified that `has` applies its operand schema to object property values
+  or map entry values.
+
 # Changes from draft-vasters-json-structure-validation-01
 {:numbered="false"}
 
@@ -520,8 +526,3 @@ This document has no IANA actions.
 
 - Fixed typo in "Enabling the Extensions" section title.
 - Fixed invalid JSON in example (removed trailing comma).
-
-# Acknowledgments
-{:numbered="false"}
-
-TODO acknowledge.
