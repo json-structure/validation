@@ -1,0 +1,9 @@
+diff --git a/ghpages.mk b/ghpages.mk
+--- a/ghpages.mk
++++ b/ghpages.mk
+@@ -115,2 +115,3 @@
+-	  if [ -d "$(GHPAGES_ROOT)/$$item" ] && \
+-	     [ `git -C $(GHPAGES_ROOT) log -n 1 --format=%ct -- $$item` -lt $$CUTOFF ]; then \
++	  if [ -d "$(GHPAGES_ROOT)/$$item" ] && \
++	     ! find "$(GHPAGES_ROOT)/$$item" -mindepth 1 -maxdepth 1 -type d -print -quit | grep -q . && \
++	     [ `git -C $(GHPAGES_ROOT) log -n 1 --format=%ct -- $$item` -lt $$CUTOFF ]; then \
