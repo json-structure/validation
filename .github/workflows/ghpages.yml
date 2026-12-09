@@ -40,6 +40,16 @@ jobs:
         key: i-d-${{ steps.setup.outputs.date }}
         restore-keys: i-d-
 
+    # A branch such as editorial/fix has a parent directory that is not a branch.
+    - name: "Preserve preview namespaces during template cleanup"
+      if: ${{ github.event_name == 'push' }}
+      run: |
+        git clone --quiet --depth 10 --branch main https://github.com/martinthomson/i-d-template lib
+        patch="$GITHUB_WORKSPACE/.github/patches/preserve-preview-namespaces.patch"
+        if ! git -C lib apply --unidiff-zero --reverse --check "$patch" 2>/dev/null; then
+          git -C lib apply --unidiff-zero "$patch"
+        fi
+
     - name: "Build Drafts"
       uses: martinthomson/i-d-template@v1
       with:

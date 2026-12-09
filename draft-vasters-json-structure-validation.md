@@ -6,7 +6,7 @@ category: std
 docname: draft-vasters-json-structure-validation-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 3
 area: Web and Internet Transport
@@ -447,15 +447,16 @@ Example:
 ## Enabling the Extensions {#enabling-the-extensions}
 
 Validation extensions can be enabled in a schema or
-meta-schema by adding `JSONSchemaValidation` to the `$uses`
+meta-schema by adding `JSONStructureValidation` to the `$uses`
 array when referencing the extended meta-schema:
 
 ~~~ json
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.com/validated-object",
+  "name": "ValidatedObject",
   "$uses": [
-    "JSONSchemaValidation"
+    "JSONStructureValidation"
   ],
   "type": "object",
   "properties": {
