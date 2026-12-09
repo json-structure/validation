@@ -4,8 +4,8 @@
 
 Building Blocks for HTTP APIs                                 C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                             9 June 2026
-Expires: 11 December 2026
+Intended status: Standards Track                         6 December 2026
+Expires: 9 June 2027
 
 
                  JSON Structure: Validation Extensions
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 December 2026.
+   This Internet-Draft will expire on 9 June 2027.
 
 Copyright Notice
 
@@ -467,14 +467,15 @@ Table of Contents
 3.6.  Enabling the Extensions
 
    Validation extensions can be enabled in a schema or meta-schema by
-   adding JSONSchemaValidation to the $uses array when referencing the
-   extended meta-schema:
+   adding JSONStructureValidation to the $uses array when referencing
+   the extended meta-schema:
 
    {
      "$schema": "https://json-structure.org/meta/extended/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/validated-object",
+     "name": "ValidatedObject",
      "$uses": [
-       "JSONSchemaValidation"
+       "JSONStructureValidation"
      ],
      "type": "object",
      "properties": {
