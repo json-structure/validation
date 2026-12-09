@@ -4,8 +4,8 @@
 
 Building Blocks for HTTP APIs                                 C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                         6 December 2026
-Expires: 9 June 2027
+Intended status: Standards Track                         9 December 2026
+Expires: 12 June 2027
 
 
                  JSON Structure: Validation Extensions
@@ -29,7 +29,6 @@ About This Document
    at https://datatracker.ietf.org/doc/draft-vasters-json-structure-
    validation/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/validation.
 
@@ -48,7 +47,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -100,9 +99,9 @@ Table of Contents
    5.  Security Considerations
    6.  IANA Considerations
    7.  Normative References
+   Changes from draft-vasters-json-structure-validation-03
    Changes from draft-vasters-json-structure-validation-01
    Changes from draft-vasters-json-structure-validation-00
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -434,8 +433,9 @@ Table of Contents
 
 3.4.6.  has
 
-   The has keyword validates that an object or map has at least one
-   value that matches the schema.  The schema MUST be of type object.
+   The value of has MUST be a schema object.  At least one property
+   value of the object, or one entry value of the map, MUST satisfy that
+   schema.  The operand does not require a particular value type.
 
    Example:
 
@@ -490,7 +490,8 @@ Table of Contents
 
    {
      "$schema": "https://json-structure.org/meta/validation/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/validated-object",
+     "name": "ValidatedObject",
      "type": "object",
      "properties": {
        "name": {
@@ -545,6 +546,14 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
+Changes from draft-vasters-json-structure-validation-03
+
+   *  Corrected the $uses feature name to JSONStructureValidation and
+      completed both enabling example headers.
+
+   *  Clarified that has applies its operand schema to object property
+      values or map entry values.
+
 Changes from draft-vasters-json-structure-validation-01
 
    *  Updated obsolete RFC 4646 reference to RFC 5646 (BCP 47).
@@ -564,10 +573,6 @@ Changes from draft-vasters-json-structure-validation-00
    *  Fixed typo in "Enabling the Extensions" section title.
 
    *  Fixed invalid JSON in example (removed trailing comma).
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 
