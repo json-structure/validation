@@ -29,7 +29,6 @@ About This Document
    at https://datatracker.ietf.org/doc/draft-vasters-json-structure-
    validation/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/validation.
 
@@ -103,7 +102,6 @@ Table of Contents
    Changes from draft-vasters-json-structure-validation-03
    Changes from draft-vasters-json-structure-validation-01
    Changes from draft-vasters-json-structure-validation-00
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -435,8 +433,9 @@ Table of Contents
 
 3.4.6.  has
 
-   The has keyword validates that an object or map has at least one
-   value that matches the schema.  The schema MUST be of type object.
+   The value of has MUST be a schema object.  At least one property
+   value of the object, or one entry value of the map, MUST satisfy that
+   schema.  The operand does not require a particular value type.
 
    Example:
 
@@ -491,7 +490,8 @@ Table of Contents
 
    {
      "$schema": "https://json-structure.org/meta/validation/v0/#",
-     "$id": "myschema",
+     "$id": "https://example.com/validated-object",
+     "name": "ValidatedObject",
      "type": "object",
      "properties": {
        "name": {
@@ -549,7 +549,10 @@ Table of Contents
 Changes from draft-vasters-json-structure-validation-03
 
    *  Corrected the $uses feature name to JSONStructureValidation and
-      completed the enabling example's schema header.
+      completed both enabling example headers.
+
+   *  Clarified that has applies its operand schema to object property
+      values or map entry values.
 
 Changes from draft-vasters-json-structure-validation-01
 
@@ -570,10 +573,6 @@ Changes from draft-vasters-json-structure-validation-00
    *  Fixed typo in "Enabling the Extensions" section title.
 
    *  Fixed invalid JSON in example (removed trailing comma).
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 

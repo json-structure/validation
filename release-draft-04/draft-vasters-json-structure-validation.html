@@ -1094,9 +1094,8 @@ validations.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
         The latest revision of this draft can be found at <span><a href="https://json-structure.github.io/validation/draft-vasters-json-structure-validation.html">https://json-structure.github.io/validation/draft-vasters-json-structure-validation.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-vasters-json-structure-validation/">https://datatracker.ietf.org/doc/draft-vasters-json-structure-validation/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
-<p id="section-note.1-3"></p>
-<p id="section-note.1-4">Source for this draft and an issue tracker can be found at
-        <span><a href="https://github.com/json-structure/validation">https://github.com/json-structure/validation</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">Source for this draft and an issue tracker can be found at
+        <span><a href="https://github.com/json-structure/validation">https://github.com/json-structure/validation</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1270,10 +1269,7 @@ validations.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             <p id="section-toc.1-1.10.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-js" class="internal xref">Changes from draft-vasters-json-structure-validation-00</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1762,8 +1758,9 @@ object satisfies the given schema. The schema MUST be of type <code>string</code
           <h4 id="name-has">
 <a href="#section-3.4.6" class="section-number selfRef">3.4.6. </a><a href="#name-has" class="section-name selfRef"><code>has</code></a>
           </h4>
-<p id="section-3.4.6-1">The <code>has</code> keyword validates that an object or map has at least one value
-that matches the schema. The schema MUST be of type <code>object</code>.<a href="#section-3.4.6-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.6-1">The value of <code>has</code> MUST be a schema object. At least one property value of
+the object, or one entry value of the map, MUST satisfy that schema. The
+operand does not require a particular value type.<a href="#section-3.4.6-1" class="pilcrow">¶</a></p>
 <p id="section-3.4.6-2">Example:<a href="#section-3.4.6-2" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-3.4.6-3">
 <pre>
@@ -1839,7 +1836,8 @@ array when referencing the extended meta-schema:<a href="#section-3.6-1" class="
 <pre>
 {
   "$schema": "https://json-structure.org/meta/validation/v0/#",
-  "$id": "myschema",
+  "$id": "https://example.com/validated-object",
+  "name": "ValidatedObject",
   "type": "object",
   "properties": {
     "name": {
@@ -1921,7 +1919,11 @@ constructs may impact performance and should be optimized.<a href="#section-5-1"
 <ul class="normal">
 <li class="normal" id="appendix-A-1.1">
           <p id="appendix-A-1.1.1">Corrected the <code>$uses</code> feature name to <code>JSONStructureValidation</code> and
-completed the enabling example's schema header.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+completed both enabling example headers.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.2">
+          <p id="appendix-A-1.2.1">Clarified that <code>has</code> applies its operand schema to object property values
+or map entry values.<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1965,16 +1967,8 @@ pattern, the latter validates names themselves.<a href="#appendix-B-1.4.1" class
       </ul>
 </section>
 </div>
-<div id="acknowledgments">
-<section id="appendix-D">
-      <h2 id="name-acknowledgments">
-<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
-      </h2>
-<p id="appendix-D-1">TODO acknowledge.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="authors-addresses">
-<section id="appendix-E">
+<section id="appendix-D">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
